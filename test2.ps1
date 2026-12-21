@@ -29,16 +29,13 @@ function Main {
         return
     }
 
-    # 3. Tim thu muc profile tren may
-    Write-Host "[2/4] Tim thu muc profile trong may..." -ForegroundColor Cyan
-    $profiles = @()
-    if (Test-Path $GameDataRoot) {
-        $profiles = @(Get-ChildItem -Path $GameDataRoot -Directory -ErrorAction SilentlyContinue)
-    }
-    if ($profiles.Count -eq 0) {
-        Write-Host "Khong tim thay thu muc profile nao trong: $GameDataRoot" -ForegroundColor Red
-        Write-Host "Hay vao game, dang nhap va luu thu cong mot lan truoc." -ForegroundColor Yellow
-        return
+      # 3. Dung thang duong dan mac dinh, tu tao neu chua co
+    $ProfileId = "7952987A"
+    $localSave = Join-Path $env:APPDATA "app.skuza.vodka\data\$ProfileId\saves\$SaveName"
+    $saveParent = Split-Path $localSave -Parent
+    if (-not (Test-Path $saveParent)) {
+        New-Item -ItemType Directory -Path $saveParent -Force | Out-Null
+        Write-Host "      Da tao thu muc: $saveParent" -ForegroundColor Yellow
     }
 
     # Neu co nhieu profile thi hoi chon
